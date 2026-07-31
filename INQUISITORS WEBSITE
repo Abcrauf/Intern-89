@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INQUISITORS Society | Internship Program 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#ff7886",
+                    "primary-fixed-dim": "#4edea3",
+                    "surface-bright": "#393939",
+                    "tertiary-fixed": "#ffdadb",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-container": "#780021",
+                    "secondary-container": "#03b5d3",
+                    "on-secondary-container": "#00424e",
+                    "on-background": "#e2e2e2",
+                    "surface-container": "#1f1f1f",
+                    "surface-variant": "#353535",
+                    "outline": "#86948a",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "primary-container": "#10b981",
+                    "inverse-surface": "#e2e2e2",
+                    "on-secondary-fixed": "#001f26",
+                    "surface-tint": "#4edea3",
+                    "tertiary": "#ffb2b7",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "secondary-fixed": "#acedff",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "on-tertiary": "#67001b",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#1b1b1b",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "outline-variant": "#3c4a42",
+                    "surface-container-highest": "#353535",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "on-primary-fixed": "#002113",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#40000d",
+                    "on-surface-variant": "#bbcabf",
+                    "on-primary": "#003824",
+                    "surface-container-lowest": "#0e0e0e",
+                    "background": "#131313",
+                    "secondary": "#4cd7f6",
+                    "inverse-on-surface": "#303030",
+                    "on-primary-container": "#00422b",
+                    "primary-fixed": "#6ffbbe",
+                    "primary": "#4edea3",
+                    "surface-dim": "#131313",
+                    "inverse-primary": "#006c49",
+                    "surface": "#131313",
+                    "on-primary-fixed-variant": "#005236",
+                    "on-secondary": "#003640",
+                    "on-surface": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "unit": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "telemetry-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Space Grotesk"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-md": ["Geist"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "display-2xl": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "telemetry-sm": ["10px", {"lineHeight": "1.0", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-mono": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-2xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            position: relative;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(76, 215, 246, 0.4)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .glow-border {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .glow-text-primary {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4edea3, transparent);
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #4edea3, #4cd7f6, #4edea3);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 8s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hud-grid {
+            background-image: linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .curriculum-card {
+            transition: all 0.3s ease;
+        }
+        .curriculum-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-black">
+<!-- Global HUD Background -->
+<div class="fixed inset-0 hud-grid pointer-events-none z-[-1]"></div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-[20px] border-b border-primary/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="INQUISITORS Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsDrA1-GafbXIooFwgy1fLNGrnLE9JwyNu23LX-a-xEL1jw0QNnI0NijIaQwVhszVg0Jtvha1vgLrBJ5F3asPddlB27No0iaHbxdRBAN6O4ZwChBZaitxdgfvbZ4kJxH44zYKRJcYU2uiXcfeb7HAa8Vt5uEfsb41LOSNPfS3tcSqPSAOsCgonINvXKDj4eE4_bgz7gpn05XK_Yqp8tQn8P1pJfxlJdCXM7ry8IcQFHPtDbyINgnolht3Q"/>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-all duration-300" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-all duration-300" href="#curriculum">Curriculum</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-all duration-300" href="#benefits">Benefits</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-all duration-300" href="#certifications">Certifications</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-all duration-300" href="#contact">Contact Us</a>
+</div>
+<div class="flex gap-4">
+<a class="bg-primary px-6 py-2 text-black font-bold uppercase tracking-widest text-[12px] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] active:scale-95 transition-all animate-pulse block" href="https://www.inquisitorssociety.org/apply">
+                    Apply Now
+                </a>
+</div>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-32 overflow-hidden px-margin-mobile md:px-margin-desktop">
+<!-- Background 3D Animation -->
+
+<div class="relative z-10 text-center max-w-5xl">
+<div class="inline-flex items-center gap-3 mb-8">
+<span class="px-4 py-1.5 bg-primary/10 border border-primary/30 rounded-full font-label-mono text-[10px] text-primary uppercase tracking-widest">Virtual Internship</span>
+<span class="px-4 py-1.5 bg-secondary/10 border border-secondary/30 rounded-full font-label-mono text-[10px] text-secondary uppercase tracking-widest">Hybrid Internship</span>
+</div>
+<p class="font-label-mono text-secondary mb-4 tracking-[0.3em] uppercase">Learn • Lead • Innovate • Grow</p>
+<h1 class="font-display-2xl text-[42px] md:text-display-2xl gradient-text mb-8 leading-tight uppercase">
+                    INQUISITORS Society<br/>Internship Program 2026
+                </h1>
+<p class="text-on-surface-variant max-w-2xl mx-auto mb-12 text-lg">
+                    Applications are now open for passionate, creative, and motivated students eager to gain practical experience and accelerate their professional growth.
+                </p>
+<div class="glass-panel border-primary/30 px-6 py-3 mb-12 inline-block">
+<p class="font-label-mono text-primary text-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-sm animate-pulse">event_busy</span>
+                        Limited Seats Available | Application Deadline: 12 July 2026 (11:59 PM GMT)
+                    </p>
+</div>
+<div class="flex flex-col items-center gap-4">
+<a class="px-12 py-5 bg-primary text-black font-bold uppercase tracking-widest transition-all hover:shadow-[0_0_40px_rgba(16,185,129,0.7)] text-lg" href="https://www.inquisitorssociety.org/apply">
+                        APPLY NOW
+                    </a>
+<span class="font-label-mono text-primary/60 text-[10px] uppercase tracking-widest">Limited Seats Available</span>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-primary text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Curriculum Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative" id="curriculum">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="mb-16 text-center">
+<h2 class="font-display-2xl text-headline-lg text-primary uppercase mb-4 tracking-tight">What You Will Learn</h2>
+<div class="h-1 w-24 bg-primary mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- AI Tools -->
+<div class="curriculum-card glass-panel p-8 flex flex-col">
+<div class="text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">smart_toy</span>
+</div>
+<h3 class="font-headline-lg text-xl text-on-surface mb-6 uppercase">AI Tools</h3>
+<ul class="space-y-3 text-on-surface-variant text-sm font-telemetry-sm">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>ChatGPT &amp; Claude AI</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Google Gemini &amp; Copilot</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Perplexity &amp; ElevenLabs</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Canva &amp; Gamma AI</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Lovable.ai &amp; Bolt.new</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Cursor &amp; GitHub Copilot</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Midjourney &amp; Notion AI</li>
+</ul>
+</div>
+<!-- AI Workflows -->
+<div class="curriculum-card glass-panel p-8 flex flex-col">
+<div class="text-secondary mb-6">
+<span class="material-symbols-outlined text-4xl">account_tree</span>
+</div>
+<h3 class="font-headline-lg text-xl text-on-surface mb-6 uppercase">AI Workflows</h3>
+<ul class="space-y-3 text-on-surface-variant text-sm font-telemetry-sm">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Prompt Engineering</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>AI Assisted Research</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Content Creation</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Graphic Design Flows</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Website Development</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Automation Systems</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Data Analysis</li>
+</ul>
+</div>
+<!-- Technical Skills -->
+<div class="curriculum-card glass-panel p-8 flex flex-col">
+<div class="text-primary mb-6">
+<span class="material-symbols-outlined text-4xl">terminal</span>
+</div>
+<h3 class="font-headline-lg text-xl text-on-surface mb-6 uppercase">Technical Skills</h3>
+<ul class="space-y-3 text-on-surface-variant text-sm font-telemetry-sm">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Website Development</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>UI/UX Design</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Content Writing</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Graphic Designing</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Social Media Mgmt</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Video Editing</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span>Project Management</li>
+</ul>
+</div>
+<!-- Soft Skills -->
+<div class="curriculum-card glass-panel p-8 flex flex-col">
+<div class="text-secondary mb-6">
+<span class="material-symbols-outlined text-4xl">groups</span>
+</div>
+<h3 class="font-headline-lg text-xl text-on-surface mb-6 uppercase">Soft Skills</h3>
+<ul class="space-y-3 text-on-surface-variant text-sm font-telemetry-sm">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Leadership &amp; Ethics</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Communication Skills</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Public Speaking</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Team Collaboration</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Critical Thinking</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Time Management</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Interview Preparation</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Benefits & Certifications Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest/50 relative overflow-hidden" id="benefits">
+<div class="max-w-container-max mx-auto">
+<div class="grid lg:grid-cols-12 gap-gutter">
+<!-- Benefits Grid -->
+<div class="lg:col-span-8">
+<div class="mb-12">
+<h2 class="font-display-2xl text-headline-lg text-primary uppercase mb-4 tracking-tight">Program Benefits</h2>
+<p class="text-on-surface-variant">Accelerate your career with unmatched industry exposure and professional tools.</p>
+</div>
+<div class="grid sm:grid-cols-2 gap-6">
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Hands-on Projects</h4>
+<p class="text-xs text-on-surface-variant">Work on real-world industry tasks.</p>
+</div>
+</div>
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">diversity_3</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Industry Mentorship</h4>
+<p class="text-xs text-on-surface-variant">Learn directly from field experts.</p>
+</div>
+</div>
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">handshake</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Team Collaboration</h4>
+<p class="text-xs text-on-surface-variant">Build networks that last a lifetime.</p>
+</div>
+</div>
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">folder_shared</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Portfolio Building</h4>
+<p class="text-xs text-on-surface-variant">Create a professional body of work.</p>
+</div>
+</div>
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">badge</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Resume Optimization</h4>
+<p class="text-xs text-on-surface-variant">Stand out to top tier employers.</p>
+</div>
+</div>
+<div class="glass-panel p-6 flex items-start gap-4 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">forum</span>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Mock Interviews</h4>
+<p class="text-xs text-on-surface-variant">Real simulation for future roles.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Certifications Card -->
+<div class="lg:col-span-4" id="certifications">
+<div class="glass-panel h-full p-8 flex flex-col items-center text-center border-secondary/40">
+<div class="scanning-line"></div>
+<div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-5xl text-secondary">verified</span>
+</div>
+<h3 class="font-display-2xl text-2xl text-secondary uppercase mb-6">Certifications &amp; Recognition</h3>
+<div class="space-y-6 w-full text-left">
+<div class="bg-white/5 p-4 rounded border-l-2 border-secondary">
+<p class="font-bold text-sm text-on-surface">National &amp; International Certificates</p>
+<p class="text-[10px] text-on-surface-variant uppercase mt-1">Globally Recognized Validation</p>
+</div>
+<div class="bg-white/5 p-4 rounded border-l-2 border-secondary">
+<p class="font-bold text-sm text-on-surface">AI &amp; Emerging Tech Specialist</p>
+<p class="text-[10px] text-on-surface-variant uppercase mt-1">Professional Skill Endorsement</p>
+</div>
+<div class="bg-white/5 p-4 rounded border-l-2 border-secondary">
+<p class="font-bold text-sm text-on-surface">Letter of Recommendation</p>
+<p class="text-[10px] text-on-surface-variant uppercase mt-1">For Exceptional Performance</p>
+</div>
+<div class="bg-white/5 p-4 rounded border-l-2 border-secondary">
+<p class="font-bold text-sm text-on-surface">Excellence Awards</p>
+<p class="text-[10px] text-on-surface-variant uppercase mt-1">Top Performer Recognition</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-secondary/20 w-full">
+<a class="block w-full py-4 glass-panel border-secondary text-secondary font-bold uppercase tracking-widest hover:bg-secondary/10 transition-all" href="https://www.inquisitorssociety.org/apply">
+                                    Claim Your Future
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-24 px-margin-mobile text-center">
+<h2 class="font-display-2xl text-[32px] md:text-5xl gradient-text mb-8 uppercase">Start Your Journey Today</h2>
+<div class="max-w-md mx-auto">
+<a class="group relative inline-block" href="https://www.inquisitorssociety.org/apply">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-none blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+<button class="relative px-12 py-5 bg-background border border-primary/50 text-primary font-bold uppercase tracking-[0.2em] hover:text-black hover:bg-primary transition-all duration-300">
+                        ACCESS APPLICATION PORTAL
+                    </button>
+</a>
+<p class="mt-6 font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Application Window: Open until July 12, 2026</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-primary/10 bg-background pt-20 pb-10" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid md:grid-cols-4 gap-12 mb-16">
+<!-- Branding & Contact -->
+<div class="md:col-span-2">
+<img alt="INQUISITORS Logo" class="h-16 w-auto object-contain mb-8" src="https://lh3.googleusercontent.com/aida/AP1WRLsDrA1-GafbXIooFwgy1fLNGrnLE9JwyNu23LX-a-xEL1jw0QNnI0NijIaQwVhszVg0Jtvha1vgLrBJ5F3asPddlB27No0iaHbxdRBAN6O4ZwChBZaitxdgfvbZ4kJxH44zYKRJcYU2uiXcfeb7HAa8Vt5uEfsb41LOSNPfS3tcSqPSAOsCgonINvXKDj4eE4_bgz7gpn05XK_Yqp8tQn8P1pJfxlJdCXM7ry8IcQFHPtDbyINgnolht3Q"/>
+<p class="text-on-surface-variant max-w-sm mb-8 text-sm leading-relaxed">
+                        The INQUISITORS Society is dedicated to shaping the next generation of tech leaders through intensive, hands-on mentorship and AI-driven skill acquisition.
+                    </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-primary">call</span>
+<a class="font-label-mono" href="tel:+923096888664">+92 (309) 688-8664</a>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-primary">mail</span>
+<a class="font-label-mono" href="mailto:info@inquisitorssociety.org">info@inquisitorssociety.org</a>
+</div>
+</div>
+</div>
+<!-- Socials -->
+<div>
+<h5 class="font-bold uppercase tracking-widest text-primary mb-8 text-xs">Follow Us</h5>
+<div class="grid grid-cols-2 gap-4">
+<a class="text-sm text-on-surface-variant hover:text-secondary transition-colors font-label-mono" href="#">LinkedIn</a>
+<a class="text-sm text-on-surface-variant hover:text-secondary transition-colors font-label-mono" href="#">Instagram</a>
+<a class="text-sm text-on-surface-variant hover:text-secondary transition-colors font-label-mono" href="#">X (Twitter)</a>
+<a class="text-sm text-on-surface-variant hover:text-secondary transition-colors font-label-mono" href="#">Facebook</a>
+<a class="text-sm text-on-surface-variant hover:text-secondary transition-colors font-label-mono" href="#">YouTube</a>
+</div>
+</div>
+<!-- QR Code Placeholder -->
+<div class="flex flex-col items-center md:items-end">
+<h5 class="font-bold uppercase tracking-widest text-primary mb-4 text-xs">Quick Apply</h5>
+<div class="w-32 h-32 glass-panel border-dashed border-primary/40 flex items-center justify-center p-2">
+<div class="w-full h-full bg-primary/10 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-primary/40 text-4xl">qr_code_2</span>
+<div class="scanning-line"></div>
+</div>
+</div>
+<p class="mt-2 font-label-mono text-[8px] text-on-surface-variant uppercase tracking-widest">Scan to access portal</p>
+</div>
+</div>
+<div class="border-t border-primary/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-label-mono text-[10px] text-on-surface-variant opacity-60">
+                    © 2026 INQUISITORS SOCIETY. ALL RIGHTS RESERVED.
+                </div>
+<div class="flex gap-8 font-label-mono text-[10px] text-on-surface-variant uppercase">
+<a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-primary transition-colors" href="#">Service Terms</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                e.preventDefault();
+                const element = document.querySelector(targetId);
+                if (element) {
+                    element.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simple visibility observer for "glow" effects
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.curriculum-card').forEach(el => observer.observe(el));
+    </script>
+</body></html>
+---
+name: Inquisitor Prime
+colors:
+  surface: '#131313'
+  surface-dim: '#131313'
+  surface-bright: '#393939'
+  surface-container-lowest: '#0e0e0e'
+  surface-container-low: '#1b1b1b'
+  surface-container: '#1f1f1f'
+  surface-container-high: '#2a2a2a'
+  surface-container-highest: '#353535'
+  on-surface: '#e2e2e2'
+  on-surface-variant: '#bbcabf'
+  inverse-surface: '#e2e2e2'
+  inverse-on-surface: '#303030'
+  outline: '#86948a'
+  outline-variant: '#3c4a42'
+  surface-tint: '#4edea3'
+  primary: '#4edea3'
+  on-primary: '#003824'
+  primary-container: '#10b981'
+  on-primary-container: '#00422b'
+  inverse-primary: '#006c49'
+  secondary: '#4cd7f6'
+  on-secondary: '#003640'
+  secondary-container: '#03b5d3'
+  on-secondary-container: '#00424e'
+  tertiary: '#ffb2b7'
+  on-tertiary: '#67001b'
+  tertiary-container: '#ff7886'
+  on-tertiary-container: '#780021'
+  error: '#ffb4ab'
+  on-error: '#690005'
+  error-container: '#93000a'
+  on-error-container: '#ffdad6'
+  primary-fixed: '#6ffbbe'
+  primary-fixed-dim: '#4edea3'
+  on-primary-fixed: '#002113'
+  on-primary-fixed-variant: '#005236'
+  secondary-fixed: '#acedff'
+  secondary-fixed-dim: '#4cd7f6'
+  on-secondary-fixed: '#001f26'
+  on-secondary-fixed-variant: '#004e5c'
+  tertiary-fixed: '#ffdadb'
+  tertiary-fixed-dim: '#ffb2b7'
+  on-tertiary-fixed: '#40000d'
+  on-tertiary-fixed-variant: '#92002a'
+  background: '#131313'
+  on-background: '#e2e2e2'
+  surface-variant: '#353535'
+typography:
+  display-2xl:
+    fontFamily: Space Grotesk
+    fontSize: 72px
+    fontWeight: '700'
+    lineHeight: '1.1'
+    letterSpacing: -0.04em
+  headline-lg:
+    fontFamily: Space Grotesk
+    fontSize: 32px
+    fontWeight: '600'
+    lineHeight: '1.2'
+    letterSpacing: -0.02em
+  headline-lg-mobile:
+    fontFamily: Space Grotesk
+    fontSize: 24px
+    fontWeight: '600'
+    lineHeight: '1.2'
+  body-md:
+    fontFamily: Geist
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: '1.6'
+    letterSpacing: 0.01em
+  label-mono:
+    fontFamily: JetBrains Mono
+    fontSize: 12px
+    fontWeight: '500'
+    lineHeight: '1.0'
+    letterSpacing: 0.1em
+  telemetry-sm:
+    fontFamily: JetBrains Mono
+    fontSize: 10px
+    fontWeight: '400'
+    lineHeight: '1.0'
+spacing:
+  unit: 4px
+  gutter: 24px
+  margin-mobile: 16px
+  margin-desktop: 64px
+  container-max: 1440px
+---
+
+## Brand & Style
+
+The design system is engineered for "INQUISITORS," a persona defined by authority, precision, and high-tech surveillance. The brand personality is cold, hyper-intelligent, and unmistakably futuristic. It evokes the feeling of a high-security command center or a deep-space intelligence terminal.
+
+The visual style is a fusion of **Glassmorphism** and **High-Contrast Cyberpunk**. It utilizes pitch-black voids to provide infinite depth, contrasted against razor-sharp glowing elements. UI components appear as light-projected interfaces—translucent, layered, and brimming with kinetic energy through gradients and subtle blurs.
+
+## Colors
+
+The palette is rooted in a "Deep Pitch" black, serving as the canvas for high-intensity luminescent accents.
+
+- **Primary (Electric Emerald):** Used for active states, successful scans, and primary action triggers. It represents "go" and "operational."
+- **Secondary (Cyberpunk Cyan):** Used for telemetry data, secondary information, and decorative glowing borders. It represents "intelligence" and "scanning."
+- **Tertiary (Warning Rose):** A high-visibility accent reserved for critical alerts and system failures.
+- **Surface Gradients:** Backgrounds are not flat; they utilize radial gradients originating from the center or corners to create a sense of vast, dark space.
+
+## Typography
+
+Typography is treated as a data-visualization tool. 
+
+- **Headlines:** Use **Space Grotesk** for its technical, geometric construction. Large headings should use tight tracking and bold weights to command authority.
+- **Body:** **Geist** provides a clean, minimal, and highly legible experience for dense intelligence reports.
+- **Telemetry & Labels:** **JetBrains Mono** is used for all metadata, coordinates, and system readouts, reinforcing the developer-centric, high-tech aesthetic. All labels should be set in Uppercase to maintain an authoritative tone.
+
+## Layout & Spacing
+
+This design system employs a **Fluid Grid** with a strict 4px baseline rhythm. 
+
+- **Grid:** A 12-column system is used for desktop. For this specific system, columns are separated by thin, low-opacity (10%) cyan vertical lines to simulate a HUD (Heads-Up Display).
+- **Margins:** Generous outer margins (64px) create a focused "cockpit" feel, pushing the content into the center of the visual field.
+- **Responsive:** On mobile, the grid collapses to 4 columns. All glassmorphic blurs should be reduced by 50% on mobile devices to preserve performance while maintaining the aesthetic.
+
+## Elevation & Depth
+
+Depth is achieved through **Glassmorphism** and light emission rather than traditional shadows.
+
+- **Surface Layers:** Surfaces are semi-transparent (#FFFFFF at 5% opacity) with a `backdrop-filter: blur(12px)`.
+- **Glow Borders:** Instead of shadows, use 1px inner borders with a linear gradient (Emerald to Cyan) at 40% opacity. 
+- **Active Elevation:** When an element is focused or hovered, it emits an "Outer Glow" (box-shadow) using the primary color with a high spread and low opacity (e.g., `0 0 20px rgba(16, 185, 129, 0.3)`).
+- **Z-Axis:** Higher elevation elements have increased blur values (up to 32px) and brighter border highlights.
+
+## Shapes
+
+The shape language is **Sharp and Aggressive**. 
+
+- **Corners:** 0px roundedness is the standard. Use angled corner-cuts (chamfers) for primary containers and buttons to reinforce the futuristic, military-grade hardware aesthetic.
+- **Dividers:** Use ultra-thin (0.5px) lines with fading edge gradients to separate sections without creating visual clutter.
+
+## Components
+
+- **Interactive Buttons:** Flat, rectangular shapes with no border-radius. Use a "Ghost" style with glowing borders. On hover, the button should fill with a gradient of Emerald to Cyan, and the text should shift to Pitch Black for maximum contrast.
+- **Glassmorphic Navigation:** A fixed sidebar or header with a heavy backdrop blur (20px) and a single-pixel Cyan glow on the edge facing the content.
+- **Telemetry UI:** Small, monospaced data points (coordinates, timestamps) arranged in tight clusters. Use "Scanning" animations—vertical lines that move across data sets.
+- **Cards:** Transparent containers with 1px glowing borders. Header areas of cards should have a slightly higher background opacity (10%) to differentiate from the body.
+- **Inputs:** Simple bottom-border only inputs. When focused, the border animates from a dim grey to a vibrant, pulsing Cyan.
+- **Status Chips:** Small, rectangular indicators. Use a pulse animation (opacity 1.0 to 0.4) for "Active" or "Live" statuses.
